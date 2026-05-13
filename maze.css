@@ -1,0 +1,100 @@
+.maze-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #0a0a14 0%, #050508 100%);
+    z-index: -1;
+}
+
+.fog {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 242, 255, 0.03) 0%, transparent 70%);
+    animation: fogMove 30s infinite linear;
+}
+
+@keyframes fogMove {
+    from { transform: translate(-25%, -25%) rotate(0deg); }
+    to { transform: translate(-25%, -25%) rotate(360deg); }
+}
+
+#gameContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    perspective: 1000px;
+}
+
+#mazeCanvas {
+    max-width: 90vw;
+    max-height: 75vh;
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 242, 255, 0.1);
+    background: #000;
+    border-radius: 8px;
+}
+
+/* Dialogue Box */
+.dialogue-box {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 20, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 242, 255, 0.3);
+    padding: 1.2rem 2.5rem;
+    border-radius: 15px;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    z-index: 1000;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    max-width: 80vw;
+}
+
+.dialogue-box.hidden {
+    display: none;
+}
+
+.soul-status {
+    width: 250px;
+}
+
+.soul-status .label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.6rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+.mini-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#soulProgress {
+    background: linear-gradient(90deg, var(--neon-blue), #fff);
+    box-shadow: 0 0 15px var(--neon-blue);
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 768px) {
+    .dialogue-box {
+        bottom: 120px;
+        font-size: 1rem;
+        padding: 1rem 1.5rem;
+    }
+}

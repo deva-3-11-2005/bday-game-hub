@@ -1,0 +1,182 @@
+.final-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.nebula {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 40%, rgba(255, 0, 234, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, rgba(0, 242, 255, 0.1) 0%, transparent 40%);
+    filter: blur(80px);
+    animation: nebulaMove 30s infinite alternate;
+}
+
+@keyframes nebulaMove {
+    from { transform: translate(-10%, -10%); }
+    to { transform: translate(10%, 10%); }
+}
+
+/* Merger Scene */
+.merger-container {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.fragment {
+    position: absolute;
+    font-size: 3rem;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+}
+
+.portal-core {
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 100px 50px #fff;
+    opacity: 0;
+}
+
+/* Reveal Content */
+#revealContent {
+    position: relative;
+    z-index: 10;
+    padding: 10vh 2rem;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+#revealContent.hidden {
+    display: none;
+}
+
+.elegant-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-style: italic;
+    background: linear-gradient(45deg, #fff, var(--neon-gold));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.sub-title {
+    font-size: 1.5rem;
+    color: var(--neon-gold);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 4rem;
+}
+
+.personal-message {
+    margin-bottom: 6rem;
+}
+
+.fade-text {
+    font-size: 1.8rem;
+    margin: 1rem 0;
+    opacity: 0;
+    transform: translateY(20px);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Slideshow */
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    margin-bottom: 6rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8) sepia(0.2);
+}
+
+/* Actions */
+.final-actions {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 10vh;
+}
+
+.action-btn {
+    padding: 1.5rem 3rem;
+    font-size: 1.1rem;
+}
+
+.action-btn.highlight {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--neon-gold);
+}
+
+/* Gift Modal */
+.gift-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gift-card {
+    background: #111;
+    border: 1px solid var(--neon-gold);
+    padding: 4rem;
+    border-radius: 30px;
+    text-align: center;
+    position: relative;
+    max-width: 500px;
+}
+
+.gift-modal.hidden { display: none; }
+
+.final-footer {
+    opacity: 0.3;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+    .final-actions { flex-direction: column; }
+    .slideshow-container { height: 300px; }
+}

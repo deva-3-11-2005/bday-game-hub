@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Memory Hub | Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hub.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Galaxy Background -->
+    <canvas id="galaxyCanvas"></canvas>
+
+    <!-- Mouse Glow Effect -->
+    <div id="mouseGlow"></div>
+
+    <div class="hub-container">
+        <header class="hub-header">
+            <h1 class="hub-title">The Memory Hub</h1>
+            <p class="hub-subtitle">Complete every challenge to unlock the final birthday surprise.</p>
+            <div class="progress-section">
+                <div class="progress-bar-container">
+                    <div id="overallProgress" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <span id="progressText">0/4 Fragments Unlocked</span>
+            </div>
+        </header>
+
+        <div class="game-grid">
+            <!-- Game 1 -->
+            <div class="game-card" id="card-1" data-game="catch-memories">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="game-icon">💝</div>
+                        <h3>Catch The Memories</h3>
+                        <div class="lock-status">
+                            <span class="status-icon">🔓</span>
+                            <span class="status-text">Available</span>
+                        </div>
+                        <div class="card-progress">
+                            <div class="mini-bar"><div class="fill" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="fragment-glow">✨</div>
+                        <p>Fragment Collected</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 2 (Locked) -->
+            <div class="game-card locked" id="card-2" data-game="universes">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="game-icon">🌌</div>
+                        <h3>Find Her Across Universes</h3>
+                        <div class="lock-status">
+                            <span class="status-icon">🔒</span>
+                            <span class="status-text">Locked</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 3 (Locked) -->
+            <div class="game-card locked" id="card-3" data-game="rhythm">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="game-icon">💓</div>
+                        <h3>Heartbeat Rhythm</h3>
+                        <div class="lock-status">
+                            <span class="status-icon">🔒</span>
+                            <span class="status-text">Locked</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 4 (Locked) -->
+            <div class="game-card locked" id="card-4" data-game="maze">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="game-icon">🧭</div>
+                        <h3>Maze To Your Heart</h3>
+                        <div class="lock-status">
+                            <span class="status-icon">🔒</span>
+                            <span class="status-text">Locked</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition-overlay"></div>
+
+    <!-- Audio (Reusing logic if needed) -->
+    <audio id="hubMusic" loop autoplay>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-sci-fi-mystical-background-948.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="global.js"></script>
+    <script src="game-hub.js"></script>
+</body>
+</html>

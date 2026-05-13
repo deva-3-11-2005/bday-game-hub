@@ -1,0 +1,260 @@
+:root {
+    --neon-blue: #00f2ff;
+    --neon-pink: #ff00ea;
+    --neon-gold: #d4af37;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: #050508;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto; /* Enable vertical scrolling */
+    display: block; /* Override flex from style.css */
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050508;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--neon-blue), var(--neon-pink));
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-gold);
+}
+
+#galaxyCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.hub-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.hub-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.hub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-style: italic;
+    background: linear-gradient(45deg, #fff, var(--neon-gold));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+.hub-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* Progress Bar */
+.progress-section {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.progress-bar-container {
+    width: 300px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+    box-shadow: 0 0 15px var(--neon-blue);
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#progressText {
+    font-size: 0.9rem;
+    color: var(--neon-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Game Grid */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.game-card {
+    perspective: 1000px;
+    height: 350px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.game-card.completed .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    transition: all 0.4s ease;
+}
+
+.card-front {
+    border: 1px solid rgba(0, 242, 255, 0.2);
+}
+
+.card-front:hover {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.15);
+    transform: translateY(-10px);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--neon-gold);
+    box-shadow: 0 0 50px rgba(212, 175, 55, 0.2);
+}
+
+/* Locked State */
+.game-card.locked {
+    cursor: not-allowed;
+    filter: grayscale(0.8) brightness(0.6);
+}
+
+.game-card.locked .card-front:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--card-border);
+}
+
+/* Icons and Text */
+.game-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+    animation: floating 3s infinite ease-in-out;
+}
+
+.game-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: 400;
+}
+
+.lock-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.status-icon {
+    font-size: 1.2rem;
+}
+
+/* Mini Progress Bar in Card */
+.card-progress {
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.mini-bar {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.mini-bar .fill {
+    height: 100%;
+    background: var(--neon-blue);
+}
+
+/* Animations */
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.fragment-glow {
+    font-size: 5rem;
+    color: var(--neon-gold);
+    text-shadow: 0 0 30px var(--neon-gold);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Page Transition Overlay */
+.page-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+}
+
+@media (max-width: 768px) {
+    .hub-container { padding: 2rem 1rem; }
+    .game-grid { grid-template-columns: 1fr; }
+}

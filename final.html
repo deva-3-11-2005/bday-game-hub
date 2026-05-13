@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday | My Favorite Universe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="final.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Cinematic Galaxy Background -->
+    <div class="final-bg">
+        <canvas id="fireflyCanvas"></canvas>
+        <div class="nebula"></div>
+    </div>
+
+    <!-- Mouse Glow Effect -->
+    <div id="mouseGlow"></div>
+
+    <!-- Fragment Merger Scene -->
+    <div id="mergerScene" class="merger-container">
+        <div class="fragment" id="f1">💝</div>
+        <div class="fragment" id="f2">💖</div>
+        <div class="fragment" id="f3">💓</div>
+        <div class="fragment" id="f4">💠</div>
+        <div class="portal-core"></div>
+    </div>
+
+    <!-- Main Reveal Content -->
+    <main id="revealContent" class="hidden">
+        <section class="climax-header">
+            <h1 class="elegant-title">Happy Birthday</h1>
+            <h2 class="sub-title">My Favorite Universe</h2>
+        </section>
+
+        <section class="personal-message">
+            <p class="fade-text">You were never just a person...</p>
+            <p class="fade-text">You became my safest place.</p>
+        </section>
+
+        <!-- Slideshow -->
+        <div class="slideshow-container">
+            <div class="slide active"><img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=800" alt="Memory 1"></div>
+            <div class="slide"><img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&q=80&w=800" alt="Memory 2"></div>
+            <div class="slide"><img src="https://images.unsplash.com/photo-1516589174184-c6852657dcd8?auto=format&fit=crop&q=80&w=800" alt="Memory 3"></div>
+        </div>
+
+        <!-- Interactive Features -->
+        <div class="final-actions">
+            <button id="voiceNoteBtn" class="glass-btn action-btn">
+                <span>Play Voice Note</span>
+                <audio id="voiceNote">
+                    <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mpeg">
+                </audio>
+            </button>
+            
+            <button id="giftBtn" class="glass-btn action-btn highlight">
+                <span>Reveal Your Gift</span>
+            </button>
+        </div>
+
+        <div id="giftOverlay" class="gift-modal hidden">
+            <div class="gift-card">
+                <h3>A Special Surprise</h3>
+                <p>Check your email for the flight tickets to our next adventure!</p>
+                <button id="closeGift" class="icon-btn">✕</button>
+            </div>
+        </div>
+
+        <footer class="final-footer">
+            <p>© 2026 | Forever Yours</p>
+        </footer>
+    </main>
+
+    <!-- Final Climax Music -->
+    <audio id="climaxMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-emotional-cinematic-piano-551.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="global.js"></script>
+    <script src="final.js"></script>
+</body>
+</html>

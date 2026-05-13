@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise | Unlocked</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Outfit for modern luxury, Playfair for emotional touch -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="loader-overlay"></div>
+    
+    <!-- Background Canvas for Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Mouse Glow Effect -->
+    <div id="mouseGlow"></div>
+
+    <!-- Main Content -->
+    <main class="intro-container">
+        <div class="content-wrapper">
+            <h1 class="cinematic-text">
+                <span class="line">Some surprises are not opened...</span>
+                <span class="line highlight">They are unlocked.</span>
+            </h1>
+            
+            <div class="button-container">
+                <button id="startBtn" class="glass-btn">
+                    <span class="btn-text">Start The Journey</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button id="musicToggle" class="icon-btn" aria-label="Toggle Music">
+            <svg id="musicOn" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            <svg id="musicOff" class="hidden" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73L19.73 21 21 19.73 4.27 3zM14 7h4V3h-6v5.18l2 2V7z"/></svg>
+        </button>
+    </div>
+
+    <!-- Transition Overlay for Portal/Glitch -->
+    <div id="portalOverlay">
+        <div class="glitch-layer"></div>
+        <div class="glitch-layer"></div>
+        <div class="glitch-layer"></div>
+    </div>
+
+    <!-- Audio Elements (Placeholders) -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="heartbeat" loop>
+        <source src="https://www.soundjay.com/human/heartbeat-01.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="global.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

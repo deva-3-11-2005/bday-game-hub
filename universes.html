@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Her | Across Universes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game-styles.css">
+    <link rel="stylesheet" href="universes.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="game-page">
+    <div class="universe-background" id="bgLayer">
+        <div class="stars"></div>
+        <div class="glow-elements"></div>
+    </div>
+
+    <!-- Mouse Glow Effect -->
+    <div id="mouseGlow"></div>
+
+    <div class="game-ui">
+        <div class="ui-left">
+            <div class="universe-indicator">
+                <span id="currentUniverse">Cyberpunk 2077</span>
+            </div>
+            <div class="level-progress">
+                <span id="levelCounter">Level 1 / 4</span>
+            </div>
+        </div>
+        <div class="ui-center">
+            <h2 id="hintText">Find the one who knows your heart</h2>
+        </div>
+        <div class="ui-right">
+            <button id="exitBtn" class="icon-btn">✕</button>
+        </div>
+    </div>
+
+    <main class="selection-area">
+        <div class="characters-container" id="charContainer">
+            <!-- Characters will be injected here -->
+        </div>
+    </main>
+
+    <!-- Win Overlay -->
+    <div id="winOverlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h1 class="win-title">Destiny Fulfilled</h1>
+            <p class="emotional-quote">"In every universe, I would still choose you."</p>
+            <div class="fragment-reveal">
+                <span class="fragment-icon">💖</span>
+            </div>
+            <button id="continueBtn" class="glass-btn">Collect Fragment</button>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="successSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-magic-marimba-notif-2022.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="wrongSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-funny-pree-notif-2020.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="global.js"></script>
+    <script src="universes.js"></script>
+</body>
+</html>

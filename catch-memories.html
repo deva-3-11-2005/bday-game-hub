@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch The Memories | Mini-Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="game-page">
+    <!-- Mouse Glow Effect -->
+    <div id="mouseGlow"></div>
+
+    <div class="game-ui">
+        <div class="ui-left">
+            <div class="score-container">
+                <span class="label">Memories</span>
+                <span id="scoreValue">00</span>
+            </div>
+            <div class="combo-container">
+                <span id="comboText"></span>
+            </div>
+        </div>
+        <div class="ui-center">
+            <h2 id="gameMessage">Catch Every Moment</h2>
+        </div>
+        <div class="ui-right">
+            <button id="exitBtn" class="icon-btn">✕</button>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Win Overlay -->
+    <div id="winOverlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h1 class="win-title">Challenge Complete</h1>
+            <p class="emotional-quote">"You make ordinary moments unforgettable."</p>
+            <div class="fragment-reveal">
+                <span class="fragment-icon">✨</span>
+            </div>
+            <button id="continueBtn" class="glass-btn">Collect Fragment</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="collectSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-positive-interface-click-1112.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="hitSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-sad-game-over-trombone-471.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="global.js"></script>
+    <script src="catch-memories.js"></script>
+</body>
+</html>

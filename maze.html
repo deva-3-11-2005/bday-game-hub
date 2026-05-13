@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze To Your Heart | Mini-Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game-styles.css">
+    <link rel="stylesheet" href="maze.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="game-page">
+    <div class="maze-bg">
+        <div class="fog"></div>
+    </div>
+
+    <!-- Mouse Glow Effect -->
+    <div id="mouseGlow"></div>
+
+    <div class="game-ui">
+        <div class="ui-left">
+            <div class="soul-status">
+                <span class="label">Soul Connection</span>
+                <div class="mini-bar"><div id="soulProgress" class="fill" style="width: 0%"></div></div>
+            </div>
+        </div>
+        <div class="ui-center">
+            <h2 id="mazeMessage">Follow the light to her heart</h2>
+        </div>
+        <div class="ui-right">
+            <button id="exitBtn" class="icon-btn">✕</button>
+        </div>
+    </div>
+
+    <div id="gameContainer">
+        <canvas id="mazeCanvas"></canvas>
+    </div>
+
+    <!-- Dialogue Popups -->
+    <div id="dialogueBox" class="dialogue-box hidden">
+        <p id="dialogueText"></p>
+    </div>
+
+    <!-- Win Overlay -->
+    <div id="winOverlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h1 class="win-title">Home At Last</h1>
+            <p class="emotional-quote">"No matter how complicated life gets… I will always find my way to you."</p>
+            <div class="fragment-reveal">
+                <span class="fragment-icon">💠</span>
+            </div>
+            <button id="continueBtn" class="glass-btn">Collect Final Fragment</button>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="mazeAmbience" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-dreaming-big-31.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="global.js"></script>
+    <script src="maze.js"></script>
+</body>
+</html>

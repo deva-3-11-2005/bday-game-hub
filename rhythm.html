@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heartbeat Rhythm | Mini-Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game-styles.css">
+    <link rel="stylesheet" href="rhythm.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="game-page">
+    <div class="rhythm-bg"></div>
+    <div class="pulse-effect" id="pulseEffect"></div>
+    
+    <!-- Mouse Glow Effect -->
+    <div id="mouseGlow"></div>
+
+    <div id="startHint" class="start-hint">Press SPACE or Click to Sync Hearts</div>
+
+    <div class="game-ui">
+        <div class="ui-left">
+            <div class="score-container">
+                <span class="label">Sync Rate</span>
+                <span id="scoreValue">0%</span>
+            </div>
+            <div id="comboText"></div>
+        </div>
+        <div class="ui-center">
+            <h2 id="gameMessage">Feel The Beat</h2>
+        </div>
+        <div class="ui-right">
+            <button id="exitBtn" class="icon-btn">✕</button>
+        </div>
+    </div>
+
+    <div class="rhythm-container">
+        <!-- Heartbeat Line -->
+        <div class="heartbeat-line"></div>
+        
+        <!-- Hit Zone -->
+        <div class="hit-zone" id="hitZone"></div>
+        
+        <!-- Notes will move from right to left -->
+        <div class="notes-lane" id="notesLane"></div>
+    </div>
+
+    <!-- Heartbeat Visualizer -->
+    <canvas id="visualizerCanvas"></canvas>
+
+    <!-- Win Overlay -->
+    <div id="winOverlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h1 class="win-title">Perfect Sync</h1>
+            <p class="emotional-quote">"My heart learned your rhythm."</p>
+            <div class="fragment-reveal">
+                <span class="fragment-icon">💓</span>
+            </div>
+            <button id="continueBtn" class="glass-btn">Collect Fragment</button>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="rhythmTrack" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="global.js"></script>
+    <script src="rhythm.js"></script>
+</body>
+</html>
